@@ -1,0 +1,27 @@
+.input__group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input__label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.input__field {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-size: 16px;
+}
+
+.input__field__error {
+  border-color: var(--color-error);
+}
+
+.input__error {
+  color: var(--color-error);
+  font-size: 13px;
+}

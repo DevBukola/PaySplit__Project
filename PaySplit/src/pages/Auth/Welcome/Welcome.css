@@ -1,0 +1,107 @@
+/* this is the box that holds the circle, the light rays are drawn behind it.
+mobile first approach.
+*/
+.welcome__rays {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 140px;
+}
+
+/* the light rays, they fade out towards the edges so there is no hard border. */
+.welcome__rays::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-conic-gradient(
+    #f2f4f7 0deg 15deg,
+    transparent 15deg 30deg
+  );
+  -webkit-mask-image: radial-gradient(
+    circle at center,
+    #000 10%,
+    transparent 65%
+  );
+  mask-image: radial-gradient(circle at center, #000 10%, transparent 65%);
+}
+
+/* position relative so the circle sits on top of the rays. */
+.welcome__circle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #07131d 0%, var(--color-primary) 100%);
+  color: var(--color-white);
+  font-size: 44px;
+  line-height: 1;
+}
+
+/* on the phone the two cards and the two buttons sit one under the other. */
+.welcome__steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.welcome__step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid var(--color-border-soft);
+  border-radius: 16px;
+}
+
+.welcome__badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f2f4f7;
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+.welcome__stepTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.welcome__stepText {
+  font-size: 14px;
+  color: var(--color-text-soft);
+}
+
+/* the thin line above the buttons. */
+.welcome__actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border-soft);
+}
+
+/* bigger screens: the cards and the buttons go side by side. Also, the circle is bigger. */
+@media (min-width: 600px) {
+  .welcome__rays {
+    height: 180px;
+  }
+
+  .welcome__circle {
+    width: 108px;
+    height: 108px;
+    font-size: 56px;
+  }
+
+  .welcome__steps,
+  .welcome__actions {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+}

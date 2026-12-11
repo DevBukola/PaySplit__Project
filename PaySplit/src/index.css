@@ -1,0 +1,42 @@
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+:root {
+  --color-primary: #33a7f5;
+  --color-primary-dark: #1d8de0;
+  --color-text: #101828;
+  --color-text-dark: #344054;
+  --color-text-soft: #475467;
+  --color-muted: #9a9ba0;
+  --color-border: #d0d5dd;
+  --color-border-soft: #eaecf0;
+  --color-bg-soft: #f9fafb;
+  --color-white: #ffffff;
+  --color-error: #dc2626;
+  --color-dark: #121212;
+  --color-brand: #171918;
+  --color-nav: #e3e3de;
+  --radius: 12px;
+  --font-main: "Inter", system-ui, sans-serif;
+}
+
+/* @import "tailwindcss"; */
+
+html {
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  color: var(--color-text);
+}

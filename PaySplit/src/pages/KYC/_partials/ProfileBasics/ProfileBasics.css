@@ -1,0 +1,61 @@
+.top__div {
+  padding: 10px;
+  background: #e4e4e4;
+}
+
+.bottom__div {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bottom__div form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.top__bar {
+  margin-bottom: 8px;
+}
+
+.top__bar-btn {
+  border: none;
+  outline: none;
+  background: none;
+  color: var(--color-dark);
+}
+
+#top__btn-skip {
+  color: #33a7f5;
+}
+
+.select__country-div{
+    padding: 8px;
+}
+
+.number__div{
+    border: none;
+    outline: none;
+}
+
+.number__div .select{
+    border-radius: 12px 0 0 12px;
+    padding: 6px;
+}
+
+.number__div .number__input {
+    border: 0.5px solid var(--color-dark);
+    padding: 6px;
+    outline: none;
+}
+
+form {
+    position: relative;
+}
+
+.continue__btn {
+    position: absolute;
+    bottom: 20px;
+}

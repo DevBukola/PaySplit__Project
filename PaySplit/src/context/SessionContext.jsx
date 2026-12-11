@@ -1,0 +1,1 @@
+//This file manages the session state for the application.

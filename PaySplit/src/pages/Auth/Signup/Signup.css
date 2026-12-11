@@ -1,0 +1,23 @@
+.signup__form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.signup__error {
+  color: var(--color-error);
+  font-size: 14px;
+}
+.signup__footer {
+  text-align: center;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+.signup__link {
+  border: none;
+  background: none;
+  padding: 0;
+  font-size: inherit;
+  color: var(--color-primary);
+  cursor: pointer;
+  text-decoration: underline;
+}
