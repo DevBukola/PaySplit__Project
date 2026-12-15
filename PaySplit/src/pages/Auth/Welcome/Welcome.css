@@ -105,3 +105,17 @@ mobile first approach.
     gap: 16px;
   }
 }
+
+.goToDashboard {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: var(--radius);
+  background: inherit;
+  color: var(--color-dark);
+  border: 1px solid var(--color-border-soft);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+}

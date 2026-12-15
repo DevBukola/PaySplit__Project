@@ -1,12 +1,22 @@
 import { NavLink, Outlet, useLocation } from "react-router-dom";
-import { Search, Bell } from "lucide-react";
+import { Search, Bell, Menu, X } from "lucide-react";
 import "./AppNavbar.css";
+import { useState, useEffect } from "react";
 
-export default function AppNavbar({ firstName = "" }) {
+export default function AppNavbar() {
   const location = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname]);
+  const firstName = localStorage.getItem("userFirstName");
 
   const isDashboardActive =
     location.pathname === "/kyc" || location.pathname.startsWith("/dashboard");
+  // const isTransactionsActive =
+  //   location.pathname === "/transactions" ||
+  //   location.pathname.startsWith("/transactions");
   return (
     <div className="appLayout">
       <header className="appLayout__header">
@@ -15,7 +25,7 @@ export default function AppNavbar({ firstName = "" }) {
           <span className="appLayout__logoText">Paysplit</span>
         </div>
 
-        <nav className="appLayout__nav">
+        <nav className={`appLayout__nav ${menuOpen ? "open" : ""}`}>
           <NavLink
             to="/dashboard"
             end
@@ -63,6 +73,15 @@ export default function AppNavbar({ firstName = "" }) {
               {firstName.charAt(0).toUpperCase()}
             </span>
             <span className="appLayout__name">{firstName}</span>
+          </button>
+          <button
+            type="button"
+            className="appLayout__menuButton"
+            aria-label="Toggle menu"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </header>

@@ -1,0 +1,70 @@
+.balanceSummary {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr;
+  gap: 16px;
+  align-items: center;
+  margin: 10px 20px;
+  /* padding: 16px; */
+}
+
+.balanceSummary__label {
+  font-size: 14px;
+  color: var(--color-text-soft);
+}
+
+.balanceSummary__amount {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0;
+  font-size: 32px;
+}
+
+.balanceSummary__eye {
+  border: none;
+  background: none;
+  color: var(--color-text-soft);
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.balanceSummary__account {
+  font-size: 13px;
+  color: var(--color-text-soft);
+}
+
+.status-div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.balanceSummary__details {
+  border: none;
+  text-decoration: underline;
+  color: var(--color-primary);
+  outline: none;
+  cursor: pointer;
+}
+
+@media (max-width: 1000px) {
+  .balanceSummary {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .balanceSummary__balance {
+    grid-column: 1 / -1;
+  }
+}
+
+/* mb responsiveness: stacked on one another */
+
+@media (max-width: 600px) {
+  .balanceSummary {
+    grid-template-columns: 1fr;
+  }
+
+  .balanceSummary__amount {
+    font-size: 26px;
+  }
+}

@@ -31,31 +31,27 @@
   color: #33a7f5;
 }
 
-.select__country-div{
-    padding: 8px;
+.select__country-div {
+  padding: 8px;
 }
 
-.number__div{
-    border: none;
-    outline: none;
+.number__div .select {
+  padding: 6px;
 }
 
-.number__div .select{
-    border-radius: 12px 0 0 12px;
-    padding: 6px;
-}
-
-.number__div .number__input {
-    border: 0.5px solid var(--color-dark);
-    padding: 6px;
-    outline: none;
+.number__input {
+  padding: 6px;
+  outline: none;
+  border: none;
+  margin-top: 15px;
 }
 
 form {
-    position: relative;
+  position: relative;
 }
 
-.continue__btn {
-    position: absolute;
-    bottom: 20px;
+@media (max-width: 768px) {
+  .bottom__div {
+    padding: 16px;
+  }
 }

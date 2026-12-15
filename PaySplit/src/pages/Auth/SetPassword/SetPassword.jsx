@@ -5,13 +5,14 @@ import "./SetPassword.css";
 import { createPassword } from "../../../service/authApi";
 import ReusableBtn from "../../../components/ReusableBtn/ReusableBtn";
 
-function SetPassword({ setupToken, onSetPasswordSuccess }) {
+function SetPassword({ setupToken, onSetPasswordSuccess, onClose }) {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [apiError, setApiError] = useState("");
 
   async function handleSubmit(e) {
+    console.log("Setup token received in SetPassword:", setupToken);
     e.preventDefault();
 
     if (password !== confirmPassword) {
@@ -29,7 +30,7 @@ function SetPassword({ setupToken, onSetPasswordSuccess }) {
         setupToken,
       });
       // console.log(response.data);
-      onSetPasswordSuccess(response.data)
+      onSetPasswordSuccess(response.data);
     } catch (error) {
       setApiError(error.response?.data?.message || "Unable to set password.");
     } finally {
@@ -41,6 +42,7 @@ function SetPassword({ setupToken, onSetPasswordSuccess }) {
     <CustomModal
       title="Create a password"
       subtitle="Choose a strong password for your account"
+      onClose={onClose}
     >
       <form className="setPassword__form" onSubmit={handleSubmit}>
         <CustomInput

@@ -31,16 +31,17 @@ function VerifyEmail({ email, onClose, onVerificationSuccess }) {
       setLoading(true);
       const response = await verifyEmail({ email, code: code.join("") });
       // console.log(response.data);
+      console.log("Setup token received:", response.data.setupToken);
       onVerificationSuccess(response.data.setupToken);
     } catch (error) {
-       const msg = error.response?.data?.message;
+      const msg = error.response?.data?.message;
 
-       if (Array.isArray(msg)) {
-         setError(msg[0].charAt(0).toUpperCase() + msg[0].slice(1));
-       } else {
-         const message = msg || "Email verification failed.";
-         setError(message.charAt(0).toUpperCase() + message.slice(1));
-       }
+      if (Array.isArray(msg)) {
+        setError(msg[0].charAt(0).toUpperCase() + msg[0].slice(1));
+      } else {
+        const message = msg || "Email verification failed.";
+        setError(message.charAt(0).toUpperCase() + message.slice(1));
+      }
     } finally {
       setLoading(false);
     }

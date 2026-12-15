@@ -1,0 +1,51 @@
+.walletsList__button {
+  background: var(--color-primary);
+  margin-top: 8px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--color-white);
+}
+
+.wallets-div {
+  background: #f9f9f9;
+  /* margin-right: 20px; */
+  margin-top: 10px;
+  /* margin-bottom: 10px; */
+}
+
+.walletsList__items {
+  max-height: 250px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  /* gap: 12px; */
+  padding-right: 8px;
+}
+
+.walletsList__item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  /* border: 0.5px solid var(--color-muted); */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border-radius: var(--radius);
+  position: relative;
+  z-index: 999;
+}
+
+.walletList__item-icon {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.walletsList__icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  flex-shrink: 0;
+}

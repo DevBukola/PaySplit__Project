@@ -1,0 +1,29 @@
+.progressRing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+/* the white circle in the middle.*/
+.progressRing__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: calc(100% - 24px);
+  height: calc(100% - 24px);
+  border-radius: 50%;
+  background: var(--color-white);
+  text-align: center;
+  position: relative;
+}
+
+.progressRing__inner::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px dashed var(--color-border);
+  border-radius: 50%;
+  pointer-events: none;
+}

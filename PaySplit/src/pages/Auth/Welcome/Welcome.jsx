@@ -34,7 +34,7 @@ function Welcome({ firstName, onGoToDashboard, onContinueToKyc }) {
       </div>
 
       <div className="welcome__actions">
-        <ReusableBtn type="button" onClick={onGoToDashboard}>
+        <ReusableBtn type="button" btnStyle={`goToDashboard`} onClick={onGoToDashboard}>
           Go to Dashboard
         </ReusableBtn>
         <ReusableBtn type="button" onClick={onContinueToKyc}>

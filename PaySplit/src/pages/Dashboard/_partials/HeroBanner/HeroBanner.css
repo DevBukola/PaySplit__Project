@@ -1,0 +1,266 @@
+.heroBanner {
+  position: relative;
+  height: 341px;
+  padding: 0 36px 20px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  overflow: hidden;
+  color: var(--color-white);
+  font-family: var(--font-main);
+  background:
+    radial-gradient(
+      ellipse at 20% 100%,
+      rgba(20, 90, 140, 0.45),
+      transparent 55%
+    ),
+    linear-gradient(90deg, #000 0%, #050505 50%, var(--color-dark) 100%);
+}
+
+.heroBanner__greeting {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.heroBanner__date {
+  margin: 8px 0 0;
+  font-size: 16px;
+  color: var(--color-muted);
+}
+
+.heroBanner__weekday {
+  color: var(--color-white);
+  font-weight: 600;
+}
+
+.heroBanner__notifications {
+  position: absolute;
+  top: 98px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 330px;
+  height: 260px;
+}
+
+.heroBanner__card {
+  position: absolute;
+  border-radius: 24px 24px 0 0;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: linear-gradient(135deg, #0c2a3f 0%, #0a1e2e 50%, #02070b 100%);
+}
+
+.heroBanner__card--front {
+  inset: 0;
+  padding: 24px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  z-index: 3;
+  /* animation: shake 0.4s infinite; */
+  animation: shake 0.4s 5;
+}
+
+.heroBanner__unreadCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 10px;
+  height: 10px;
+  padding: 8px;
+  border-radius: 50%;
+  background-color: #dc2626;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 600;
+  position: absolute;
+  top: 17px;
+  left: 25px;
+}
+
+@keyframes shake {
+  0% {
+    transform: translateX(0);
+  } /* starts at its initial position.*/
+  25% {
+    transform: translateX(-5px);
+  } /* moves 5px to the left.*/
+  50% {
+    transform: translateX(5px);
+  } /* moves 5px to the right.*/
+  75% {
+    transform: translateX(-5px);
+  } /* moves 5px to the left again.*/
+  100% {
+    transform: translateX(0);
+  } /* returns to its initial position.*/
+}
+
+.heroBanner__card--back1 {
+  top: 64px;
+  left: 330px;
+  left: 20px;
+  right: -50px;
+  bottom: 0;
+  opacity: 0.5;
+  z-index: 2;
+}
+
+.heroBanner__card--back2 {
+  top: 94px;
+  left: 40px;
+  right: -90px;
+  bottom: 0;
+  opacity: 0.25;
+  z-index: 1;
+}
+
+.heroBanner__cardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+
+.heroBanner__cardTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.heroBanner__viewLink {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.heroBanner__cardText {
+  margin: 36px 0 0;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.heroBanner__dots {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: auto;
+}
+
+.heroBanner__dot {
+  width: 8px;
+  height: 4px;
+  padding: 0;
+  border: none;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+}
+
+.heroBanner__dot--active {
+  width: 30px;
+  background: var(--color-primary);
+}
+
+.heroBanner__actions {
+  display: flex;
+  gap: 12px;
+  position: relative;
+  z-index: 4;
+}
+
+.heroBanner__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 60px;
+  padding: 0 24px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  color: var(--color-white);
+  cursor: pointer;
+}
+
+.heroBanner__btn--outline {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.heroBanner__btn--primary {
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+
+.heroBanner__btn:hover {
+  opacity: 0.9;
+}
+
+@media (max-width: 1024px) {
+  .heroBanner {
+    height: auto;
+    padding: 24px 16px 20px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 20px;
+  }
+
+  .heroBanner__greeting {
+    font-size: 28px;
+  }
+
+  .heroBanner__notifications {
+    position: static;
+    transform: none;
+    width: 100%;
+    height: auto;
+  }
+
+  .heroBanner__card--back1,
+  .heroBanner__card--back2 {
+    display: none;
+  }
+
+  .heroBanner__card--front {
+    position: relative;
+    inset: auto;
+    min-height: 170px;
+    border-radius: 20px;
+  }
+
+  .heroBanner__cardText {
+    margin-top: 20px;
+    font-size: 16px;
+  }
+
+  .heroBanner__dots {
+    margin-top: 16px;
+  }
+
+  .heroBanner__actions {
+    width: 100%;
+  }
+
+  .heroBanner__btn {
+    flex: 1;
+    height: 48px;
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .heroBanner__greeting {
+    font-size: 24px;
+  }
+
+  .heroBanner__date {
+    font-size: 14px;
+  }
+}

@@ -20,6 +20,9 @@
   --color-nav: #e3e3de;
   --radius: 12px;
   --font-main: "Inter", system-ui, sans-serif;
+  --color-primary-light: #e0f2fe;
+  --color-success: #16a34a;
+  --color-success-light: #e8f5ec;
 }
 
 /* @import "tailwindcss"; */

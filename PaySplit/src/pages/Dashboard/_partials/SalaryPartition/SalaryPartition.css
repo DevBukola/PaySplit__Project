@@ -1,0 +1,51 @@
+.salary__partition-div {
+  background: #f9f9f9;
+  /* margin-right  : 20px; */
+}
+.salary-partition-wrapper{
+  background: var(--color-white);
+  padding: 20px;
+  border-radius: 20px;
+}
+.salaryPartition__ring {
+  display: flex;
+  justify-content: center;
+}
+
+.salaryPartition__amount {
+  font-size: 20px;
+}
+
+.salaryPartition__small {
+  font-size: 12px;
+  color: var(--color-text-soft);
+}
+
+.salaryPartition__split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.salaryPartition__item strong {
+  color: var(--color-text);
+  font-size: 16px;
+}
+
+.salaryPartition__item {
+  display: flex;
+  flex-direction: column;
+  padding-left: 10px;
+  border-left: 3px solid;
+  font-size: 13px;
+  color: var(--color-text-soft);
+}
+
+.salaryPartition__item--blue {
+  border-color: var(--color-primary);
+}
+
+.salaryPartition__item--black {
+  border-color: var(--color-text);
+}

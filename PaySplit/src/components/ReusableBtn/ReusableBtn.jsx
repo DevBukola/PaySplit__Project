@@ -1,9 +1,13 @@
 import "./ReusableBtn.css";
 
-export default function ReusableBtn(props) {
-  const { children, btnStyle, onClick } = props;
+export default function ReusableBtn({
+  children,
+  btnStyle,
+  type = "button",
+  ...props
+}) {
   return (
-    <button className={btnStyle ? btnStyle : "btn"} onClick={onClick}>
+    <button type={type} className={btnStyle ? btnStyle : "btn"} {...props}>
       {children}
     </button>
   );

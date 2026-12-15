@@ -9,6 +9,8 @@ import Login from "../Auth/Login/Login";
 import VerifyEmail from "../Auth/VerifyEmail/VerifyEmail";
 import SetPassword from "../Auth/SetPassword/SetPassword";
 import Welcome from "../Auth/Welcome/Welcome";
+import KYC from "../KYC/KYC";
+import { useNavigate } from "react-router-dom";
 
 export default function LandingPage() {
   const [step, setStep] = useState(null);
@@ -17,6 +19,7 @@ export default function LandingPage() {
   const [accessToken, setAccessToken] = useState("");
   const [userFirstName, setUserFirstName] = useState("");
 
+  const navigate = useNavigate();
 
   return (
     <div className="landing">
@@ -96,9 +99,21 @@ export default function LandingPage() {
           onClose={() => setStep(null)}
           onSignup={() => setStep("signup")}
           onSuccess={(responseData) => {
+            localStorage.setItem("accessToken", responseData.accessToken);
+            localStorage.setItem("userFirstName", responseData.user.firstName);
+            {
+              /*stores the the token in the browser storage so kyc api can receive it. */
+            }
             setAccessToken(responseData.accessToken);
-            setUserFirstName(responseData.user.firstName)
-            setStep("dashboard")
+            setUserFirstName(responseData.user.firstName);
+
+            if (responseData.onboarding.nextStep === "kyc") {
+              // setStep("kyc");
+              navigate("/kyc");
+            } else {
+              // setStep("dashboard");
+              navigate("/dashboard");
+            }
           }}
         />
       )}
@@ -114,22 +129,34 @@ export default function LandingPage() {
       )}
       {step === "setPassword" && (
         <SetPassword
+          onClose={() => setStep(null)}
           setupToken={setupToken}
           onSetPasswordSuccess={(responseData) => {
             // console.log(responseData);
-            setAccessToken(responseData.accessToken)
-            setUserFirstName(responseData.user.firstName) /* Needed to welcome the user using their name in the welcome page. */
+            setAccessToken(responseData.accessToken);
+            setUserFirstName(
+              responseData.user.firstName,
+            ); /* Needed to welcome the user using their name in the welcome page. */
             setStep("welcome");
           }}
         />
       )}
-      {step === "welcome" && <Welcome firstName={userFirstName} onContinueToKyc={() => setStep("kyc")} onGoToDashboard={()=> setStep("dashboard")}/>}
 
       {/* 
       setupToken is passed because the backend will need the token when it sends
       the password, to know that the person trying to create the password has
       successfully verified their email.
       */}
+      {step === "welcome" && (
+        <Welcome
+          firstName={userFirstName}
+          // onContinueToKyc={() => setStep("kyc")}
+          // onGoToDashboard={() => setStep("dashboard")}
+          onContinueToKyc={()=> navigate("/kyc")}
+          onGoToDashboard={()=> navigate("/dashboard")}
+        />
+      )}
+      {step === "kyc" && <KYC />}
     </div>
   );
 }

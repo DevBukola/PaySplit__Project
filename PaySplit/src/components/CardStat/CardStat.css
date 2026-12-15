@@ -1,0 +1,24 @@
+.statCard {
+  padding: 16px;
+  border: 1px solid #d6ecfb;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #eaf6ff, #eaf6ff00);
+}
+.statCard__note {
+  font-size: 13px;
+  color: var(--color-text-soft);
+}
+.statCard__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: var(--color-text-soft);
+}
+
+.statCard__value {
+  margin: 36px 0 8px;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--color-text);
+}

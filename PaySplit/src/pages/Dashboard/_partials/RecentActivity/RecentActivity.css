@@ -1,0 +1,81 @@
+.recentActivity-div {
+  background-color: #f9f9f9;
+  /* margin-left: 20px; */
+  margin-top: 10px;
+  /* margin-bottom: 10px; */
+}
+.recentActivity__tools {
+  display: flex;
+  /* justify-content: space-between; */
+  align-items: center;
+  gap: 12px;
+}
+
+.recentActivity__tabs {
+  display: flex;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.recentActivity__tab {
+  padding: 8px 12px;
+  border: none;
+  background: var(--color-white);
+  color: var(--color-text-soft);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.recentActivity__tab--active {
+  background: var(--color-bg-soft);
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.recentActivity__tableBox-div {
+  background: var(--color-white);
+  border-radius: 10px;
+}
+
+.recentActivity__tableBox {
+  overflow-x: auto;
+}
+
+.recentActivity__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.recentActivity__table th {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--color-border-soft);
+  text-align: left;
+  font-weight: 500;
+  color: var(--color-text-soft);
+}
+
+.recentActivity__search {
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.recentActivity__amount--in {
+  color: #16a34a;
+  font-weight: 600;
+}
+
+.recentActivity__amount--out {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  .recentActivity__tools {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+}
