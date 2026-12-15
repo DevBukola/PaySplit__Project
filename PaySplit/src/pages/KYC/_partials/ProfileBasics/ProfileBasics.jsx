@@ -55,8 +55,10 @@ function ProfileBasics({ onContinue }) {
       setPhoneError("");
     }
 
-    if (phoneNumber.trim() && phoneNumber.replace(/\D/g, "").length !== 11) {
-      setPhoneError("Enter a valid 11-digit phone number.");
+    const digits = phoneNumber.replace(/\D/g, "");
+
+    if (phoneNumber.trim() && (digits.length < 7 || digits.length > 15)) {
+      setPhoneError("Enter a valid phone number.");
       hasError = true;
     }
 
@@ -161,10 +163,29 @@ function ProfileBasics({ onContinue }) {
               <select
                 name="dialCode"
                 aria-label="Country code"
-                className="select h-full w-24 appearance-none border-r border-[var(--color-border)] bg-transparent pl-4 text-base md:text-sm text-[var(--color-text-soft)] outline-none"
+                value={dialCode}
+                onChange={(e) => {
+                  const selectedCountry = countries.find(
+                    (item) => item.dialCode === e.target.value,
+                  );
+
+                  setDialCode(e.target.value);
+
+                  if (selectedCountry) {
+                    setCountry(selectedCountry.code);
+                  }
+                }}
+                className="select h-full w-34 appearance-none border-r border-[var(--color-border)] bg-transparent pl-4 text-base md:text-sm text-[var(--color-text-soft)] outline-none"
               >
-                {/* <option value="+234">+234</option> */}
-                <option value={dialCode}>{dialCode}</option>
+                {countries.map((item) => (
+                  <option
+                    className="dialcode__div"
+                    key={item.code}
+                    value={item.dialCode}
+                  >
+                    {item.dialCode} ({item.name})
+                  </option>
+                ))}
               </select>
               <span className="pointer-events-none absolute right-4 top-1/2 h-1.5 w-1.5 -translate-y-3/4 rotate-45 border-b border-r border-gray-400" />
             </div>

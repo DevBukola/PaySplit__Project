@@ -5,11 +5,14 @@ import IdentityVerification from "./_partials/IdentityVerification/IdentityVerif
 import BiometricLiveness from "./_partials/BiometricLiveness/BiometricLiveness";
 // import IdentityVerificationOTP from "./_partials/IdentityVerificationCode/IdentityVerificationOTP";
 import { getKycStatus } from "../../service/kycApi";
+import { useNavigate } from "react-router-dom";
 
 function KYC() {
   const [step, setStep] = useState(0);
   const [statusLoading, setStatusLoading] = useState(true);
   const [idMethod, setIdMethod] = useState("bvn");
+
+  const navigate = useNavigate();
 
   {
     /*Backend currentStep determines where the user resumes instead of starting at the first step(profile basics) every time the user resumes.*/
@@ -76,7 +79,11 @@ function KYC() {
                 {step === 2 && (
                   <BiometricLiveness
                     onPrevious={() => setStep(1)}
-                    onContinue={() => setStep(3)}
+                    onContinue={() =>
+                      navigate("/dashboard", {
+                        state: { openSetup: true },
+                      })
+                    }
                   />
                 )}
               </>

@@ -43,15 +43,24 @@
   padding: 6px;
   outline: none;
   border: none;
-  margin-top: 15px;
+  /* margin-top: 15px; */
 }
 
 form {
   position: relative;
 }
 
+
 @media (max-width: 768px) {
   .bottom__div {
     padding: 16px;
   }
+
+  .number__input {
+  padding: 6px;
+  outline: none;
+  border: none;
+  margin-top: 15px;
+}
+
 }

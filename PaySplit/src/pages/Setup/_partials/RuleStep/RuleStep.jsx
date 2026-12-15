@@ -115,7 +115,7 @@ function RuleStep({ onNext, onBack }) {
     if (!/^\d+$/.test(value) || Number(value) <= 0) {
       setValueError("Please, enter a valid value.");
       hasError = true;
-    } else if (method === "percent" && Number(value) > 100) {
+    } else if (method === "percentage" && Number(value) > 100) {
       setValueError("Percentage cannot be more than 100.");
       hasError = true;
     }
@@ -285,7 +285,7 @@ function RuleStep({ onNext, onBack }) {
             <button
               type="button"
               className={`rule__toggle-btn ${method === "percent" ? "rule__toggle-btn--active" : ""}`}
-              onClick={() => handleMethodChange("percent")}
+              onClick={() => handleMethodChange("percentage")}
             >
               Percentage (%)
             </button>

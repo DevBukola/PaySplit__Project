@@ -6,13 +6,13 @@ import { submitLiveness } from "../../../../service/kycApi";
 function BiometricLiveness({ onPrevious, onContinue }) {
   const [selfie, setSelfie] = useState(null);
   const [selfieError, setSelfieError] = useState("");
-  // The URL of the photo I captured, and whether the success modal shows.
   const [selfieUrl, setSelfieUrl] = useState("");
-  //   const [showModal, setShowModal] = useState(false);
   const [loading, setLoading] = useState(false);
 
   const videoRef = useRef(null);
   const cameraStreamRef = useRef(null);
+  const [showModal, setShowModal] = useState(false);
+  const [showPreview, setShowPreview] = useState(false);
 
   useEffect(() => {
     const startCamera = async () => {
@@ -60,7 +60,6 @@ function BiometricLiveness({ onPrevious, onContinue }) {
     e.preventDefault();
     const video = videoRef.current;
 
-    // videoWidth stays 0 until the camera has really started.
     if (!video || !video.videoWidth) {
       setSelfieError("The camera is not ready yet. Please wait a moment.");
       return;
@@ -104,8 +103,8 @@ function BiometricLiveness({ onPrevious, onContinue }) {
       setSelfieError("");
 
       await submitLiveness(formData);
+      setShowModal(true)
 
-      onContinue();
     } catch (error) {
       setSelfieError(
         error.response?.data?.message ||
@@ -157,7 +156,11 @@ function BiometricLiveness({ onPrevious, onContinue }) {
 
           {selfieUrl ? (
             <div className="biometric__actions">
-              <ReusableBtn id="retake__btn" type="button" onClick={handleRetake}>
+              <ReusableBtn
+                id="retake__btn"
+                type="button"
+                onClick={handleRetake}
+              >
                 Retake
               </ReusableBtn>
 
@@ -180,7 +183,7 @@ function BiometricLiveness({ onPrevious, onContinue }) {
         </form>
       </div>
 
-      {/* {showModal && (
+      {showModal && (
         <div className="modal__overlay">
           <div
             className="modal__box"
@@ -214,7 +217,7 @@ function BiometricLiveness({ onPrevious, onContinue }) {
             </div>
           </div>
         </div>
-      )} */}
+      )}
     </div>
   );
 }

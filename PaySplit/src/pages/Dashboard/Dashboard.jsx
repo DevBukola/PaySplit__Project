@@ -10,11 +10,15 @@ import SalaryPartition from "./_partials/SalaryPartition/SalaryPartition";
 import RecentActivity from "./_partials/RecentActivity/RecentActivity";
 import Setup from "../Setup/Setup";
 import { getSetupProgress } from "../../service/setupApi";
+import { useLocation, useNavigate } from "react-router-dom";
 
 export default function Dashboard() {
   const [showSetup, setShowSetup] = useState(false);
   const [onboarding, setOnboarding] = useState(null);
   const [showOnboarding, setShowOnboarding] = useState(false);
+
+  const location = useLocation();
+  const navigate = useNavigate();
 
   const fetchProgress = async () => {
     try {
@@ -31,6 +35,19 @@ export default function Dashboard() {
   useEffect(() => {
     fetchProgress();
   }, []);
+
+  useEffect(() => {
+    if (location.state?.openSetup) {
+      setShowSetup(true);
+      fetchProgress();
+
+      navigate("/dashboard", {
+        replace: true,
+        state: null,
+      });
+    }
+  }, [location.state, navigate]);
+
   return (
     <div className="dashboard">
       <HeroBanner onCreateWallet={() => setShowSetup(true)} />
