@@ -8,7 +8,7 @@ import { createSplitRule } from "../../../../service/splitRuleApi";
 // Priority 1 to 10.
 const priorities = Array.from({ length: 10 }, (_, i) => i + 1);
 
-function RuleStep({ onNext, onBack }) {
+function RuleStep({ onNext, onBack, onSkip }) {
   const [ruleName, setRuleName] = useState("");
   const [priority, setPriority] = useState("10");
   const [destination, setDestination] = useState("wallet");
@@ -31,12 +31,16 @@ function RuleStep({ onNext, onBack }) {
       try {
         const walletResponse = await getWallets();
         const beneficiaryResponse = await getBeneficiaries();
+        // console.log(
+        //   "Beneficiaries API response:",
+        //   JSON.stringify(beneficiaryResponse.data, null, 2),
+        // );
 
         // console.log("Wallets:", walletResponse.data);
         // console.log("Beneficiaries:", beneficiaryResponse.data);
 
         setWallets(walletResponse.data);
-        setBeneficiaries(beneficiaryResponse.data.data);
+        setBeneficiaries(beneficiaryResponse.data.data || []);
       } catch (error) {
         console.log("Unable to fetch destinations:", error);
       }
@@ -162,7 +166,7 @@ function RuleStep({ onNext, onBack }) {
               id="ruleName"
               className="rule__input"
               type="text"
-              placeholder="e.g Payment for gbese"
+              placeholder="e.g Gift"
               value={ruleName}
               onChange={(e) => {
                 setRuleName(e.target.value);
@@ -263,7 +267,8 @@ function RuleStep({ onNext, onBack }) {
               <>
                 {beneficiaries.map((beneficiary) => (
                   <option key={beneficiary.id} value={beneficiary.id}>
-                    {beneficiary.name}
+                    {beneficiary.accountName} - {beneficiary.bankName} (
+                    {beneficiary.maskedAccountNumber})
                   </option>
                 ))}
               </>
@@ -284,7 +289,7 @@ function RuleStep({ onNext, onBack }) {
             </button>
             <button
               type="button"
-              className={`rule__toggle-btn ${method === "percent" ? "rule__toggle-btn--active" : ""}`}
+              className={`rule__toggle-btn ${method === "percentage" ? "rule__toggle-btn--active" : ""}`}
               onClick={() => handleMethodChange("percentage")}
             >
               Percentage (%)
@@ -306,16 +311,17 @@ function RuleStep({ onNext, onBack }) {
           {submitError && <p className="rule__error">{submitError}</p>}
         </div>
       </div>
-
       <div className="rule__footer">
         <button type="button" className="rule__btn-outline" onClick={onBack}>
           Go Back
         </button>
+
         <div className="rule__footer-btn">
+          <button type="button" className="rule__btn-outline" onClick={onSkip}>
+            Skip for now
+          </button>
           <ReusableBtn type="submit" disabled={isSubmitting}>
-            {isSubmitting
-              ? "Creating Rule..."
-              : "Complete Setup & Launch Dashboard"}
+            {isSubmitting ? "Saving Rule..." : "Create Split Rule"}
           </ReusableBtn>
         </div>
       </div>

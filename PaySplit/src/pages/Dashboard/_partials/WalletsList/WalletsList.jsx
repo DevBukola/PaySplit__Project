@@ -1,14 +1,19 @@
 import Card from "../../../../components/Card/Card";
 import EmptyState from "../../../../components/EmptyState/EmptyState";
 import { useEffect, useState } from "react";
-import { getWallets } from "../../../../service/walletApi";
+import { getWallets, deleteWallet } from "../../../../service/walletApi";
 import { formatCurrency } from "../../../../utils/formatCurrency";
 import { getCategoryIcon } from "../../../../utils/categoryIcons";
 import "./WalletsList.css";
+import ConfirmModal from "../../../../components/ConfirmModal/ConfirmModal";
 
-export default function WalletsList() {
+export default function WalletsList({ triggerRefresh, onWalletChange, onCreateWallet }) {
   const [wallets, setWallets] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [deletingId, setDeletingId] = useState(null);
+  const [deleteError, setDeleteError] = useState("");
+  const [showConfirm, setShowConfirm] = useState(false);
+  const [selectedWalletId, setSelectedWalletId] = useState(null);
 
   useEffect(() => {
     const fetchWallets = async () => {
@@ -24,7 +29,30 @@ export default function WalletsList() {
     };
 
     fetchWallets();
-  }, []);
+  }, [triggerRefresh]);
+
+  const handleDelete = async () => {
+    try {
+      setDeletingId(selectedWalletId);
+      setDeleteError("");
+
+      await deleteWallet(selectedWalletId);
+
+      setWallets((prev) =>
+        prev.filter((wallet) => wallet.id !== selectedWalletId),
+      );
+
+      onWalletChange?.();
+      setShowConfirm(false);
+      setSelectedWalletId(null);
+    } catch (error) {
+      setDeleteError(
+        error.response?.data?.message || "Unable to delete wallet.",
+      );
+    } finally {
+      setDeletingId(null);
+    }
+  };
 
   return (
     <Card title="Wallets" className="wallets-div">
@@ -35,12 +63,13 @@ export default function WalletsList() {
           title="No wallet yet"
           text="You have no wallet to display yet. Create a wallet"
         >
-          <button type="button" className="walletsList__button">
+          <button type="button" className="walletsList__button" onClick={onCreateWallet}>
             Create Wallet
           </button>
         </EmptyState>
       ) : (
         <div className="walletsList__items">
+          {deleteError && <p className="walletsList__error">{deleteError}</p>}
           {wallets.map((wallet) => {
             const Icon = getCategoryIcon(wallet.category.slug);
 
@@ -65,11 +94,36 @@ export default function WalletsList() {
                     <p>{wallet.category.name}</p>
                   </div>
                 </div>
-                <p>{formatCurrency(wallet.targetAmount)}</p>
+                <div>
+                  <p>{formatCurrency(wallet.targetAmount)}</p>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedWalletId(wallet.id);
+                      setShowConfirm(true);
+                    }}
+                    disabled={deletingId === wallet.id}
+                  >
+                    {deletingId === wallet.id ? "Deleting..." : "Delete"}
+                  </button>
+                </div>
               </div>
             );
           })}
         </div>
+      )}
+      {showConfirm && (
+        <ConfirmModal
+          title="Delete Wallet?"
+          message="Are you sure you want to delete this wallet? This action cannot be undone."
+          onConfirm={handleDelete}
+          onCancel={() => {
+            setShowConfirm(false);
+            setSelectedWalletId(null);
+          }}
+          loading={deletingId === selectedWalletId}
+        />
       )}
     </Card>
   );

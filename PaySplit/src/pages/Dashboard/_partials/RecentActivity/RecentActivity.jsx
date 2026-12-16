@@ -11,7 +11,16 @@ const tabs = [
   { id: "beneficiary", name: "Beneficiaries" },
 ];
 
-export default function RecentActivity() {
+const getDisplayValue = (value) => {
+  if (!value) return "N/A";
+  if (typeof value === "string" || typeof value === "number") return value;
+  if (typeof value === "object") {
+    return value.name || value.title || value.type || "N/A";
+  }
+  return "N/A";
+};
+
+export default function RecentActivity({ triggerRefresh }) {
   const [tab, setTab] = useState("all");
   const [transactions, setTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -43,7 +52,7 @@ export default function RecentActivity() {
     };
 
     fetchTransactions();
-  }, [tab, search]);
+  }, [tab, search, triggerRefresh]);
 
   return (
     <Card
@@ -80,7 +89,6 @@ export default function RecentActivity() {
         </div>
       }
     >
-      {/* this box allows the table to scroll sideways on a phone. */}
       <div className="recentActivity__tableBox-div">
         <div className="recentActivity__tableBox">
           <table className="recentActivity__table">
@@ -93,13 +101,18 @@ export default function RecentActivity() {
                 <th>Amount</th>
               </tr>
             </thead>
+
             <tbody>
               {transactions.map((transaction) => (
                 <tr key={transaction.id}>
-                  <td>{transaction.destination}</td>
-                  <td>{transaction.category}</td>
-                  <td>{transaction.date}</td>
-                  <td>{transaction.status}</td>
+                  <td>{getDisplayValue(transaction.destination)}</td>
+                  <td>{getDisplayValue(transaction.category)}</td>
+                  <td>{getDisplayValue(transaction.date)}</td>
+                  <td>
+                    <span className="recentActivity__status">
+                      {getDisplayValue(transaction.status)}
+                    </span>
+                  </td>
                   <td
                     className={
                       transaction.signedAmount < 0
@@ -107,7 +120,9 @@ export default function RecentActivity() {
                         : "recentActivity__amount--in"
                     }
                   >
-                    {formatCurrency(transaction.signedAmount)}
+                    {formatCurrency(
+                      transaction.signedAmount ?? transaction.amount ?? 0,
+                    )}
                   </td>
                 </tr>
               ))}
@@ -116,7 +131,7 @@ export default function RecentActivity() {
         </div>
 
         {loading ? (
-          <p>Loading transactions...</p>
+          <p className="recentActivity__message">Loading transactions...</p>
         ) : transactions.length === 0 ? (
           <EmptyState
             title="No activity yet"

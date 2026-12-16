@@ -15,3 +15,7 @@ export const createBeneficiary = async (beneficiaryData) => {
 export const getBeneficiaries = async () => {
   return await api.get("/beneficiaries");
 };
+
+export const deleteBeneficiary = async (id) => {
+  return await api.delete(`/beneficiaries/${id}`);
+};

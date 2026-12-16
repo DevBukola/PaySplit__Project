@@ -1,0 +1,60 @@
+.beneficiariesList {
+    margin-top: 10px;
+}
+.beneficiariesList__items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 170px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.beneficiariesList__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--border-soft, #eaecf0);
+  border-radius: 12px;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.beneficiariesList__item h4 {
+  margin: 0 0 6px;
+  color: var(--text, #101828);
+  font-size: 14px;
+}
+
+.beneficiariesList__item p {
+  margin: 3px 0;
+  color: var(--text-soft, #475467);
+  font-size: 13px;
+}
+
+.beneficiariesList__item button {
+  border: none;
+  background: transparent;
+  color: #dc2626;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.beneficiariesList__item button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.beneficiariesList__error {
+  color: #dc2626;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .beneficiariesList__item {
+    align-items: flex-start;
+  }
+}

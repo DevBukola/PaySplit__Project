@@ -15,3 +15,7 @@ export const createWallet = async (walletData) => {
 export const getWallets = async () => {
   return await api.get("/wallets");
 };
+
+export const deleteWallet = async (id) => {
+  return await api.delete(`/wallets/${id}`);
+};

@@ -16,6 +16,12 @@
   overflow-y: auto;
   border-radius: 16px;
   background: var(--color-white);
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.setup__modal * {
+  box-sizing: border-box;
 }
 
 .setup__header {

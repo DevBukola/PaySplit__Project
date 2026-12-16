@@ -11,11 +11,14 @@ import RecentActivity from "./_partials/RecentActivity/RecentActivity";
 import Setup from "../Setup/Setup";
 import { getSetupProgress } from "../../service/setupApi";
 import { useLocation, useNavigate } from "react-router-dom";
+import BeneficiariesList from "./_partials/BeneficiariesList/BeneficiariesList";
+// import { simulateSalaryCredit } from "../../service/salaryAccountApi";
 
 export default function Dashboard() {
   const [showSetup, setShowSetup] = useState(false);
   const [onboarding, setOnboarding] = useState(null);
   const [showOnboarding, setShowOnboarding] = useState(false);
+  const [triggerRefresh, setTriggerRefresh] = useState(0);
 
   const location = useLocation();
   const navigate = useNavigate();
@@ -48,6 +51,22 @@ export default function Dashboard() {
     }
   }, [location.state, navigate]);
 
+  // const handleSalarySimulation = async () => {
+  //   try {
+  //     const response = await simulateSalaryCredit({
+  //       amount: 85000000,
+  //       senderName: "Acme Ltd",
+  //       narration: "November salary",
+  //     });
+
+  //     console.log("Salary simulation:", response.data);
+
+  //     setTriggerRefresh((prev) => prev + 1);
+  //   } catch (error) {
+  //     console.error("Salary simulation error:", error.response?.data || error);
+  //   }
+  // };
+
   return (
     <div className="dashboard">
       <HeroBanner onCreateWallet={() => setShowSetup(true)} />
@@ -61,17 +80,30 @@ export default function Dashboard() {
           )}
       </div>
 
-      <BalanceSummary />
+      {/* <button type="button" onClick={handleSalarySimulation}>
+        Simulate Salary Credit
+      </button> */}
+      <BalanceSummary triggerRefresh={triggerRefresh} />
 
       <div className="dashboard__row-wrapper">
         <div className="dashboard__row">
-          <CashFlowCard />
-          <SalaryPartition />
+          <CashFlowCard triggerRefresh={triggerRefresh} />
+          <SalaryPartition triggerRefresh={triggerRefresh} />
         </div>
 
         <div className="dashboard__row">
-          <RecentActivity />
-          <WalletsList />
+          <RecentActivity triggerRefresh={triggerRefresh} />
+          <WalletsList
+            triggerRefresh={triggerRefresh}
+            onWalletChange={() => setTriggerRefresh((prev) => prev + 1)}
+            onCreateWallet={() => setShowSetup(true)}
+          />
+        </div>
+        <div className="dashboard__row">
+          <BeneficiariesList
+            triggerRefresh={triggerRefresh}
+            onBeneficiaryChange={() => setTriggerRefresh((prev) => prev + 1)}
+          />
         </div>
         {showOnboarding && onboarding && (
           <OnboardingPopup
@@ -86,6 +118,7 @@ export default function Dashboard() {
           onClose={() => {
             setShowSetup(false);
             fetchProgress();
+            setTriggerRefresh((prev) => prev + 1);
           }}
         />
       )}

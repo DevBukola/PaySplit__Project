@@ -6,7 +6,7 @@ import { useState, useEffect } from "react";
 import { getCashFlow } from "../../service/dashboardApi";
 import {formatCurrency} from "../../utils/formatCurrency"
 
-export default function CashFlowCard() {
+export default function CashFlowCard({triggerRefresh}) {
   const [cashFlow, setCashFlow] = useState(null);
 
   useEffect(() => {
@@ -23,7 +23,7 @@ export default function CashFlowCard() {
     };
 
     fetchCashFlow();
-  }, []);
+  }, [triggerRefresh]);
 
   return (
     <Card

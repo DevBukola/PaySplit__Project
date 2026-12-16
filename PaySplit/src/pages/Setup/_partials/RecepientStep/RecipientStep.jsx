@@ -8,7 +8,7 @@ import {
 } from "../../../../service/beneficiaryApi";
 import { getWalletCategories } from "../../../../service/walletApi";
 
-function RecipientStep({ onNext, onBack }) {
+function RecipientStep({ onNext, onBack, onSkip }) {
   const [bank, setBank] = useState("");
   const [accountNumber, setAccountNumber] = useState("");
   const [category, setCategory] = useState("");
@@ -23,6 +23,7 @@ function RecipientStep({ onNext, onBack }) {
   const [accountName, setAccountName] = useState("");
   const [resolving, setResolving] = useState(false);
 
+  const [submitError, setSubmitError] = useState("");
   //fetching banks from the backend.
   useEffect(() => {
     const fetchBanks = async () => {
@@ -71,8 +72,10 @@ function RecipientStep({ onNext, onBack }) {
   // It is valid only when the account number is exactly 10 digits.
   const accountIsValid = /^\d{10}$/.test(accountNumber);
 
-  const handleSubmit = async(e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+
+    setSubmitError("");
 
     let hasError = false;
 
@@ -100,7 +103,6 @@ function RecipientStep({ onNext, onBack }) {
 
     if (hasError) return;
 
-
     try {
       await createBeneficiary({
         bankCode,
@@ -112,6 +114,10 @@ function RecipientStep({ onNext, onBack }) {
       onNext();
     } catch (error) {
       console.log("Beneficiary Error:", error.response?.data);
+      setSubmitError(
+        error.response?.data?.message ||
+          "Unable to add beneficiary. Please try again.",
+      );
     }
     // onNext();
   };
@@ -135,6 +141,7 @@ function RecipientStep({ onNext, onBack }) {
                 setBank(e.target.options[e.target.selectedIndex].text);
                 setBank(e.target.value);
                 setBankError("");
+                setSubmitError("");
 
                 if (accountNumber.length === 10 && e.target.value) {
                   handleResolveAccount(e.target.value, accountNumber);
@@ -170,6 +177,7 @@ function RecipientStep({ onNext, onBack }) {
                   setAccountNumber(value);
                   setAccountError("");
                   setAccountName("");
+                  setSubmitError("");
 
                   if (value.length === 10 && bankCode) {
                     handleResolveAccount(bankCode, value);
@@ -180,6 +188,13 @@ function RecipientStep({ onNext, onBack }) {
                 <p className="recipient__error">{accountError}</p>
               )}
             </div>
+
+            {resolving && (
+              <p className="recipient__name">Verifying account...</p>
+            )}
+
+            {accountName && <p className="recipient__name">{accountName} ✓</p>}
+            {submitError && <p className="recipient__error">{submitError}</p>}
 
             <div className="recipient__field">
               <label className="recipient__label" htmlFor="recipientCategory">
@@ -204,10 +219,6 @@ function RecipientStep({ onNext, onBack }) {
               </select>
             </div>
           </div>
-
-          {resolving && <p className="recipient__name">Verifying account...</p>}
-
-          {accountName && <p className="recipient__name">{accountName} ✓</p>}
 
           <div className="recipient__field">
             <label className="recipient__label" htmlFor="narration">
@@ -234,7 +245,15 @@ function RecipientStep({ onNext, onBack }) {
           Go Back
         </button>
         <div className="recipient__footer-btn">
-          <ReusableBtn type="submit">Next</ReusableBtn>
+          <button
+            type="button"
+            className="recipient__btn-outline"
+            onClick={onSkip}
+          >
+            Skip for now
+          </button>
+
+          <ReusableBtn type="submit">Create Beneficiary</ReusableBtn>
         </div>
       </div>
     </form>

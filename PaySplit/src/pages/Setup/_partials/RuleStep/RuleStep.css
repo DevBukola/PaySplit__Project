@@ -128,25 +128,39 @@
 
 .rule__footer {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 12px;
   padding: 16px 32px 24px;
   border-top: 1px solid var(--color-border-soft);
 }
 
 .rule__footer-btn {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
   flex: 1;
 }
 
 .rule__btn-outline {
-  flex: 0 0 auto;
-  height: 48px;
-  padding: 0 24px;
+  height: 44px;
+  padding: 0 20px;
   border: 1px solid var(--color-border);
   border-radius: 8px;
   background: var(--color-white);
   color: var(--color-text);
   font-size: 14px;
+  font-weight: 500;
   cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.rule__btn-outline:hover {
+  background: var(--color-bg-soft);
+  border-color: var(--color-text-soft);
 }
 
 @media (max-width: 600px) {
@@ -155,12 +169,21 @@
   }
 
   .rule__footer {
-    flex-direction: column-reverse;
     padding: 12px 16px 16px;
+    flex-wrap: wrap;
   }
 
-  .rule__btn-outline {
+  .rule__footer-btn {
+    gap: 8px;
+  }
+
+  .rule__footer > .rule__btn-outline {
+    min-width: 100px;
+  }
+
+  .rule__footer-btn button {
     flex: 1;
+    padding: 0 12px;
   }
 
   .rule__row,

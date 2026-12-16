@@ -42,3 +42,18 @@
   cursor: pointer;
   text-decoration: underline;
 }
+
+@media (max-width: 768px){
+  .login__remember__wrapper a {
+ font-size: 12px;
+}
+
+.login__remember {
+ font-size: 12px;
+ gap: 4px;
+}
+
+.login__remember input{
+  margin-bottom: unset;
+}
+}

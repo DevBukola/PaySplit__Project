@@ -17,9 +17,9 @@ const steps = [
 function Setup({ onClose }) {
   const [currentStep, setCurrentStep] = useState(0);
 
-  const goToNext = () => {
-    setCurrentStep(currentStep + 1);
-  };
+ const goToNext = () => {
+   setCurrentStep((prev) => Math.min(prev + 1, steps.length - 1));
+ };
 
   // Moves back one step
   const goBack = () => {
@@ -36,16 +36,24 @@ function Setup({ onClose }) {
       <div className="setup__modal">
         <div className="setup__header">
           <h2>Configure your Salary Partitions</h2>
-          <p>Complete 4 steps to activate automated payroll distribution.</p>
+          {/* <p>Complete 4 steps to activate automated payroll distribution.</p> */}
+          <p>
+            Set up your salary details and configure your preferred destinations
+            and split rules.
+          </p>
           <Stepper steps={steps} currentStep={currentStep} />
         </div>
 
         {currentStep === 0 && <IncomeStep onNext={goToNext} />}
-        {currentStep === 1 && <WalletStep onNext={goToNext} onBack={goBack} />}
-        {currentStep === 2 && (
-          <RecipientStep onNext={goToNext} onBack={goBack} />
+        {currentStep === 1 && (
+          <WalletStep onNext={goToNext} onBack={goBack} onSkip={goToNext} />
         )}
-        {currentStep === 3 && <RuleStep onNext={finishSetup} onBack={goBack} />}
+        {currentStep === 2 && (
+          <RecipientStep onNext={goToNext} onBack={goBack} onSkip={goToNext} />
+        )}
+        {currentStep === 3 && (
+          <RuleStep onNext={finishSetup} onBack={goBack} onSkip={finishSetup} />
+        )}
 
         {/* for the remaining steps when I build them.*/}
         {/* {currentStep > 2 && (

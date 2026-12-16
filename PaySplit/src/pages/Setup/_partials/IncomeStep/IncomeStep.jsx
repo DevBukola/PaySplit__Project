@@ -15,7 +15,7 @@ function IncomeStep({ onNext }) {
   const [salaryError, setSalaryError] = useState("");
   const [paydayError, setPaydayError] = useState("");
 
-  const handleSubmit = async(e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     let hasError = false;
@@ -37,8 +37,6 @@ function IncomeStep({ onNext }) {
 
     if (hasError) return;
 
-    // onNext();
-
     try {
       await saveIncome({
         employerName: employer.trim(),
@@ -48,10 +46,13 @@ function IncomeStep({ onNext }) {
 
       onNext();
     } catch (error) {
-      console.log("Income Error:", error.response?.data);
+      console.error("Income Error:", error.response?.data || error);
+      setPaydayError(
+        error.response?.data?.message ||
+          "Unable to save income. Please try again.",
+      );
     }
   };
-
   return (
     <form className="income__form" onSubmit={handleSubmit}>
       <div className="income__fields">

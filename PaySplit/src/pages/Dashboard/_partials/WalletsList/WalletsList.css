@@ -49,3 +49,17 @@
   border-radius: 10px;
   flex-shrink: 0;
 }
+
+.walletsList__error {
+  color: var(--color-error);
+  font-size: 13px;
+}
+
+.walletsList__item button {
+  margin-top: 8px;
+  border: none;
+  background: transparent;
+  color: var(--color-error);
+  cursor: pointer;
+  font-size: 13px;
+}

@@ -7,7 +7,7 @@ import { formatCurrency } from "../../../../utils/formatCurrency";
 import CustomModal from "../../../../components/CustomModal/CustomModal";
 import { getDashboardSummary } from "../../../../service/dashboardApi";
 
-export default function BalanceSummary({ user }) {
+export default function BalanceSummary({ triggerRefresh }) {
   const [showBalance, setShowBalance] = useState(true);
   const [showAccountDetails, setShowAccountDetails] = useState(false);
   const [splitRuns, setSplitRuns] = useState([]);
@@ -18,15 +18,18 @@ export default function BalanceSummary({ user }) {
       try {
         const response = await getDashboardSummary();
 
-        console.log("Dashboard summary:", response.data);
-        setDashboardSummary(response.data);
+        const summary = response.data;
+
+        console.log("Salary balance:", summary.salaryAccount?.balance);
+
+        setDashboardSummary(summary);
       } catch (error) {
         console.error("Dashboard data error:", error.response?.data || error);
       }
     };
 
     fetchDashboardSummary();
-  }, []);
+  }, [triggerRefresh]);
 
   return (
     <section className="balanceSummary">

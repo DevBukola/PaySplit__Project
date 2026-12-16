@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 import { getSplitRuleSummary } from "../../../../service/splitRuleApi";
 import { formatCurrency } from "../../../../utils/formatCurrency";
 
-export default function SalaryPartition() {
+export default function SalaryPartition({triggerRefresh}) {
   /* The real numbers w come from the API.*/
   // const remaining = 0;
   // const percentLeft = 0;
@@ -44,7 +44,7 @@ export default function SalaryPartition() {
     };
 
     fetchPartition();
-  }, []);
+  }, [triggerRefresh]);
 
   return (
     <Card title="Salary Partition" className="salary__partition-div">

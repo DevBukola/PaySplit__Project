@@ -48,7 +48,7 @@ import {
   */
 }
 
-function WalletStep({ onNext, onBack }) {
+function WalletStep({ onNext, onBack, onSkip }) {
   const [walletName, setWalletName] = useState("");
   const [category, setCategory] = useState("");
   const [budget, setBudget] = useState("");
@@ -116,7 +116,7 @@ function WalletStep({ onNext, onBack }) {
         name: walletName.trim(),
         categoryId: category,
         accentColor: color,
-        targetAmount: noTarget ? 0 : Number(budget) * 100,
+        targetAmount: noTarget ? null : Number(budget) * 100,
       });
 
       onNext();
@@ -149,7 +149,6 @@ function WalletStep({ onNext, onBack }) {
                 setNameError("");
               }}
             />
-            {submitError && <p className="wallet__error">{submitError}</p>}
 
             {nameError && <p className="wallet__error">{nameError}</p>}
           </div>
@@ -193,9 +192,11 @@ function WalletStep({ onNext, onBack }) {
               onChange={(e) => {
                 setBudget(e.target.value);
                 setBudgetError("");
+                setSubmitError("");
               }}
             />
             {budgetError && <p className="wallet__error">{budgetError}</p>}
+            {submitError && <p className="wallet__error">{submitError}</p>}
 
             <label className="wallet__check">
               <input
@@ -205,6 +206,7 @@ function WalletStep({ onNext, onBack }) {
                   setNoTarget(e.target.checked);
                   setBudget("");
                   setBudgetError("");
+                  setSubmitError("");
                 }}
               />
               No Targeted Amount
@@ -245,8 +247,17 @@ function WalletStep({ onNext, onBack }) {
         <button type="button" className="wallet__btn-outline" onClick={onBack}>
           Go Back
         </button>
+
         <div className="wallet__footer-btn">
-          <ReusableBtn type="submit">Next</ReusableBtn>
+          <button
+            type="button"
+            className="wallet__btn-outline"
+            onClick={onSkip}
+          >
+            Skip for now
+          </button>
+
+          <ReusableBtn type="submit">Create Wallet</ReusableBtn>
         </div>
       </div>
     </form>
