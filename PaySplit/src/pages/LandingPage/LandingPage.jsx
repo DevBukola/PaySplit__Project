@@ -42,7 +42,10 @@ export default function LandingPage() {
           >
             Login <ArrowRight size={14} />
           </ReusableBtn>
-          <ReusableBtn type="button" onClick={() => setStep("signup")}>
+          <ReusableBtn
+            type="button"
+            onClick={() => setStep("signup")}
+          >
             Get Started <ArrowRight size={14} />
           </ReusableBtn>
         </div>
