@@ -1,0 +1,145 @@
+.walletHistory {
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.walletHistory__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.walletHistory__tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.walletHistory__search {
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.walletHistory__filters {
+  display: flex;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.walletHistory__filters button {
+  padding: 8px 12px;
+  border: 0;
+  background: #fff;
+  cursor: pointer;
+}
+
+.walletHistory__filters button.active {
+  background: #172033;
+  color: #fff;
+}
+
+.walletHistory__scroll {
+  overflow-x: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.walletHistory__table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.walletHistory__table th {
+  padding: 12px;
+  text-align: left;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.walletHistory__table td {
+  padding: 12px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.walletHistory__pill {
+  padding: 4px 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #f8fafc;
+}
+
+.walletHistory__status {
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  text-transform: capitalize;
+  background: #e5e7eb;
+}
+
+.walletHistory__status--success {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.walletHistory__status--pending {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.walletHistory__status--failed {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.walletHistory__in {
+  color: #15803d;
+  font-weight: 500;
+}
+
+.walletHistory__out {
+  color: #dc2626;
+  font-weight: 500;
+}
+
+.walletHistory__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.walletHistory__pages {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.walletHistory__pages button {
+  padding: 6px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.walletHistory__pages button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

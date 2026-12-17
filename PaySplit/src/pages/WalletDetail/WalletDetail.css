@@ -1,0 +1,137 @@
+.walletDetail {
+  padding: 24px 2%;
+}
+
+.walletDetail__crumbs {
+  margin: 8px 0 20px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.walletDetail__crumbs a {
+  color: #299ff0;
+  text-decoration: none;
+}
+
+.walletDetail__back {
+  display: inline-block;
+  margin-bottom: 0;
+  font-size: 18px;
+  font-weight: 500;
+  color: #172033;
+  text-decoration: none;
+}
+
+.walletDetail__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.walletDetail__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #f4f9fe;
+}
+
+.walletDetail__stat p {
+  font-size: 14px;
+  color: #475569;
+}
+
+.walletDetail__stat h2 {
+  font-size: 24px;
+  overflow-wrap: anywhere;
+}
+
+.walletDetail__stat small {
+  color: #64748b;
+}
+
+.walletDetail__percent {
+  float: right;
+}
+
+.walletDetail__bar {
+  height: 8px;
+  border-radius: 4px;
+  background: #e5e7eb;
+  overflow: hidden;
+}
+
+.walletDetail__bar div {
+  height: 100%;
+}
+
+.walletDetail__rule {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding: 18px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.walletDetail__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.walletDetail__edit {
+  padding: 8px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  color: var(--color-dark);
+}
+
+.walletDetail__reconfigure {
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+    margin-left: 10px;
+}
+
+.walletDetail__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.walletDetail__move {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #299ff0;
+  color: #fff;
+  cursor: pointer;
+}
+
+.walletDetail__move:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.walletDetail__summary {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .walletDetail {
+    padding: 16px;
+  }
+}

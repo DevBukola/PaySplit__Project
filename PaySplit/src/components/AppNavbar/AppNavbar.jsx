@@ -70,11 +70,11 @@ export default function AppNavbar() {
             Transactions
           </NavLink>
 
-          <NavLink to="/wallet" className="appLayout__link">
-            My Wallet
+          <NavLink to="/destinations" className="appLayout__link">
+            Destinations
           </NavLink>
 
-          <NavLink to="/split-rules" className="appLayout__link">
+          <NavLink to="/split_rules" className="appLayout__link">
             Split Rules
           </NavLink>
         </nav>

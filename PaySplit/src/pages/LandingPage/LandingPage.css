@@ -16,11 +16,15 @@
 
 .landing__header {
   position: relative;
-  z-index: 3;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   padding: 24px 48px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
 }
 
 .landing__brand {
@@ -86,6 +90,7 @@
   align-items: center;
   min-height: 560px;
   padding: 0 48px 120px;
+  padding-top: 64px;
 }
 
 .landing__content {

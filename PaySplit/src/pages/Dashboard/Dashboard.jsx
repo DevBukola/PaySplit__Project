@@ -11,7 +11,6 @@ import RecentActivity from "./_partials/RecentActivity/RecentActivity";
 import Setup from "../Setup/Setup";
 import { getSetupProgress } from "../../service/setupApi";
 import { useLocation, useNavigate } from "react-router-dom";
-import BeneficiariesList from "./_partials/BeneficiariesList/BeneficiariesList";
 import { simulateSalaryCredit } from "../../service/salaryAccountApi";
 import { runSplit } from "../../service/splitRuleApi";
 import { exportTransactions } from "../../service/transactionApi";
@@ -108,7 +107,11 @@ export default function Dashboard() {
       />
       {message && <p className="dashboard__message">{message}</p>}
       {import.meta.env.DEV && (
-        <button className="simulate__btn" type="button" onClick={handleSimulate}>
+        <button
+          className="simulate__btn"
+          type="button"
+          onClick={handleSimulate}
+        >
           Simulate Salary Credit
         </button>
       )}
@@ -139,12 +142,6 @@ export default function Dashboard() {
             triggerRefresh={triggerRefresh}
             onWalletChange={() => setTriggerRefresh((prev) => prev + 1)}
             onCreateWallet={() => openSetup(1)}
-          />
-        </div>
-        <div className="dashboard__row">
-          <BeneficiariesList
-            triggerRefresh={triggerRefresh}
-            onBeneficiaryChange={() => setTriggerRefresh((prev) => prev + 1)}
           />
         </div>
         {showOnboarding && onboarding && (

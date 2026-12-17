@@ -1,0 +1,124 @@
+.beneficiariesTab {
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.beneficiariesTab__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.beneficiariesTab__tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.beneficiariesTab__search {
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.beneficiariesTab__filters {
+  display: flex;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.beneficiariesTab__filters button {
+  padding: 8px 12px;
+  border: 0;
+  background: #fff;
+  cursor: pointer;
+}
+
+.beneficiariesTab__filters button.active {
+  background: #172033;
+  color: #fff;
+}
+
+.beneficiariesTab__error {
+  margin-bottom: 8px;
+  color: #dc2626;
+  font-size: 13px;
+}
+
+.beneficiariesTab__scroll {
+  overflow-x: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.beneficiariesTab__table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.beneficiariesTab__table th {
+  padding: 12px;
+  text-align: left;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.beneficiariesTab__table td {
+  padding: 12px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.beneficiariesTab__pill {
+  padding: 4px 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #f8fafc;
+}
+
+.beneficiariesTab__delete {
+  border: 0;
+  background: none;
+  color: #dc2626;
+  cursor: pointer;
+}
+
+.beneficiariesTab__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.beneficiariesTab__pages {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.beneficiariesTab__pages button {
+  padding: 6px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.beneficiariesTab__pages button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

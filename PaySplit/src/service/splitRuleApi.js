@@ -24,3 +24,7 @@ export const getSplitRuns = async () => {
 export const runSplit = async () => {
   return await api.post("/split-runs");
 };
+
+export const updateSplitRule = async (id, ruleData) => {
+  return await api.patch(`/split-rules/${id}`, ruleData);
+};
