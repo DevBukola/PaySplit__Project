@@ -31,7 +31,7 @@ export default function CashFlowCard({triggerRefresh}) {
       className="cashFlow__card"
     >
       <strong className="cashFlow__total">
-        {formatCurrency((cashFlow?.monthOverMonth?.current || 0) / 100)}
+        {formatCurrency(cashFlow?.monthOverMonth?.current)}
       </strong>
       {cashFlow?.monthOverMonth?.changePercent !== null &&
         cashFlow?.monthOverMonth?.changePercent !== undefined && (

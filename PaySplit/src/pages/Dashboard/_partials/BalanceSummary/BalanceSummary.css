@@ -45,6 +45,9 @@
   color: var(--color-primary);
   outline: none;
   cursor: pointer;
+  margin-left: 10px;
+  background: inherit;
+  font-weight: 600;
 }
 
 @media (max-width: 1000px) {

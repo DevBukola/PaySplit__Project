@@ -12,16 +12,63 @@ import Setup from "../Setup/Setup";
 import { getSetupProgress } from "../../service/setupApi";
 import { useLocation, useNavigate } from "react-router-dom";
 import BeneficiariesList from "./_partials/BeneficiariesList/BeneficiariesList";
-// import { simulateSalaryCredit } from "../../service/salaryAccountApi";
+import { simulateSalaryCredit } from "../../service/salaryAccountApi";
+import { runSplit } from "../../service/splitRuleApi";
+import { exportTransactions } from "../../service/transactionApi";
 
 export default function Dashboard() {
   const [showSetup, setShowSetup] = useState(false);
   const [onboarding, setOnboarding] = useState(null);
   const [showOnboarding, setShowOnboarding] = useState(false);
   const [triggerRefresh, setTriggerRefresh] = useState(0);
+  const [message, setMessage] = useState("");
+  const [setupStart, setSetupStart] = useState(0);
 
   const location = useLocation();
   const navigate = useNavigate();
+
+  const openSetup = (step) => {
+    setSetupStart(step);
+    setShowSetup(true);
+  };
+
+  const handleExport = async () => {
+    try {
+      const response = await exportTransactions();
+      const url = URL.createObjectURL(new Blob([response.data]));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "paysplit-statement.csv";
+      link.click();
+      URL.revokeObjectURL(url);
+    } catch {
+      setMessage("Unable to export statement.");
+    }
+  };
+
+  const handleRunNow = async () => {
+    try {
+      await runSplit();
+      setMessage("Split started. Check Recent Activity for the result.");
+      setTriggerRefresh((prev) => prev + 1);
+    } catch (error) {
+      setMessage(error.response?.data?.message || "Unable to run split.");
+    }
+  };
+
+  const handleSimulate = async () => {
+    try {
+      await simulateSalaryCredit({
+        amount: 25000000,
+        senderName: "Acme Ltd",
+        narration: "Test salary",
+      });
+      setMessage("Test salary sent.");
+      setTriggerRefresh((prev) => prev + 1);
+    } catch (error) {
+      setMessage(error.response?.data?.message || "Simulation failed.");
+    }
+  };
 
   const fetchProgress = async () => {
     try {
@@ -41,7 +88,8 @@ export default function Dashboard() {
 
   useEffect(() => {
     if (location.state?.openSetup) {
-      setShowSetup(true);
+      // setShowSetup(true);
+      openSetup(0);
       fetchProgress();
 
       navigate("/dashboard", {
@@ -51,25 +99,19 @@ export default function Dashboard() {
     }
   }, [location.state, navigate]);
 
-  // const handleSalarySimulation = async () => {
-  //   try {
-  //     const response = await simulateSalaryCredit({
-  //       amount: 85000000,
-  //       senderName: "Acme Ltd",
-  //       narration: "November salary",
-  //     });
-
-  //     console.log("Salary simulation:", response.data);
-
-  //     setTriggerRefresh((prev) => prev + 1);
-  //   } catch (error) {
-  //     console.error("Salary simulation error:", error.response?.data || error);
-  //   }
-  // };
-
   return (
     <div className="dashboard">
-      <HeroBanner onCreateWallet={() => setShowSetup(true)} />
+      <HeroBanner
+        onCreateWallet={() => openSetup(1)}
+        onExport={handleExport}
+        onRunNow={handleRunNow}
+      />
+      {message && <p className="dashboard__message">{message}</p>}
+      {import.meta.env.DEV && (
+        <button className="simulate__btn" type="button" onClick={handleSimulate}>
+          Simulate Salary Credit
+        </button>
+      )}
 
       <div className="dashboard__body">
         {/* only show the banner while onboarding is not finished */}
@@ -96,7 +138,7 @@ export default function Dashboard() {
           <WalletsList
             triggerRefresh={triggerRefresh}
             onWalletChange={() => setTriggerRefresh((prev) => prev + 1)}
-            onCreateWallet={() => setShowSetup(true)}
+            onCreateWallet={() => openSetup(1)}
           />
         </div>
         <div className="dashboard__row">
@@ -109,12 +151,13 @@ export default function Dashboard() {
           <OnboardingPopup
             progress={onboarding.progress}
             onClose={() => setShowOnboarding(false)}
-            onStartSetup={() => setShowSetup(true)}
+            onStartSetup={() => openSetup(0)}
           />
         )}
       </div>
       {showSetup && (
         <Setup
+          startStep={setupStart}
           onClose={() => {
             setShowSetup(false);
             fetchProgress();

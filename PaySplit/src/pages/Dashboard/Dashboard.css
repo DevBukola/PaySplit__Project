@@ -23,6 +23,23 @@
   min-width: 0;
 }
 
+.dashboard__message {
+  padding: 8px 16px;
+  color: var(--color-primary);
+}
+
+.simulate__btn {
+  margin: 10px 20px;
+  background: var(--color-primary);
+  cursor: pointer;
+  border: none;
+  outline: none;
+  color: var(--color-white);
+  padding: 6px;
+  border-radius: 6px;
+
+}
+
 @media (max-width: 900px) {
   .dashboard__row {
     grid-template-columns: 1fr;

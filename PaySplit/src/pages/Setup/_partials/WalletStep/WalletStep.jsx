@@ -257,7 +257,7 @@ function WalletStep({ onNext, onBack, onSkip }) {
             Skip for now
           </button>
 
-          <ReusableBtn type="submit">Create Wallet</ReusableBtn>
+          <ReusableBtn type="submit" id="wallet__btn-outline">Create Wallet</ReusableBtn>
         </div>
       </div>
     </form>

@@ -253,7 +253,9 @@ function RecipientStep({ onNext, onBack, onSkip }) {
             Skip for now
           </button>
 
-          <ReusableBtn type="submit">Create Beneficiary</ReusableBtn>
+          <ReusableBtn type="submit" id="recipient__btn-outline">
+            Create Beneficiary
+          </ReusableBtn>
         </div>
       </div>
     </form>

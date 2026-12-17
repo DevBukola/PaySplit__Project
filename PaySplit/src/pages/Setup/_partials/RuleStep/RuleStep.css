@@ -1,3 +1,7 @@
+body:has(.rule__form) {
+  overflow: hidden;
+}
+
 .rule__form {
   display: flex;
   flex-direction: column;
@@ -179,11 +183,20 @@
 
   .rule__footer > .rule__btn-outline {
     min-width: 100px;
+    height: 40px;
+    font-size: 12px;
   }
 
   .rule__footer-btn button {
     flex: 1;
     padding: 0 12px;
+    font-size: 12px;
+    height: 40px;
+  }
+
+  #rule__btn-outline{
+    font-size: 11px;
+    height: 40px;
   }
 
   .rule__row,

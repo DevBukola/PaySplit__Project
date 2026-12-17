@@ -9,14 +9,13 @@ import Login from "../Auth/Login/Login";
 import VerifyEmail from "../Auth/VerifyEmail/VerifyEmail";
 import SetPassword from "../Auth/SetPassword/SetPassword";
 import Welcome from "../Auth/Welcome/Welcome";
-import KYC from "../KYC/KYC";
 import { useNavigate } from "react-router-dom";
+import { saveSession } from "../../utils/session";
 
 export default function LandingPage() {
   const [step, setStep] = useState(null);
   const [userEmail, setUserEmail] = useState("");
   const [setupToken, setSetupToken] = useState("");
-  const [accessToken, setAccessToken] = useState("");
   const [userFirstName, setUserFirstName] = useState("");
 
   const navigate = useNavigate();
@@ -99,13 +98,10 @@ export default function LandingPage() {
           onClose={() => setStep(null)}
           onSignup={() => setStep("signup")}
           onSuccess={(responseData) => {
-            localStorage.setItem("accessToken", responseData.accessToken);
-            localStorage.setItem("userFirstName", responseData.user.firstName);
+            saveSession(responseData.accessToken, responseData.user.firstName);
             {
               /*stores the the token in the browser storage so kyc api can receive it. */
             }
-            setAccessToken(responseData.accessToken);
-            setUserFirstName(responseData.user.firstName);
 
             if (responseData.onboarding.nextStep === "kyc") {
               // setStep("kyc");
@@ -133,7 +129,8 @@ export default function LandingPage() {
           setupToken={setupToken}
           onSetPasswordSuccess={(responseData) => {
             // console.log(responseData);
-            setAccessToken(responseData.accessToken);
+            // setAccessToken(responseData.accessToken);
+            saveSession(responseData.accessToken, responseData.user.firstName);
             setUserFirstName(
               responseData.user.firstName,
             ); /* Needed to welcome the user using their name in the welcome page. */
@@ -152,8 +149,8 @@ export default function LandingPage() {
           firstName={userFirstName}
           // onContinueToKyc={() => setStep("kyc")}
           // onGoToDashboard={() => setStep("dashboard")}
-          onContinueToKyc={()=> navigate("/kyc")}
-          onGoToDashboard={()=> navigate("/dashboard")}
+          onContinueToKyc={() => navigate("/kyc")}
+          onGoToDashboard={() => navigate("/dashboard")}
         />
       )}
       {step === "kyc" && <KYC />}

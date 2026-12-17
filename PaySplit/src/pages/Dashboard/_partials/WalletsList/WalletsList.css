@@ -63,3 +63,10 @@
   cursor: pointer;
   font-size: 13px;
 }
+
+.wallet__bal button {
+  margin-left: 5px;
+  color: var(--color-error);
+  font-weight: 600;
+  cursor: pointer;
+}

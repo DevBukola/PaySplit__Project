@@ -320,7 +320,7 @@ function RuleStep({ onNext, onBack, onSkip }) {
           <button type="button" className="rule__btn-outline" onClick={onSkip}>
             Skip for now
           </button>
-          <ReusableBtn type="submit" disabled={isSubmitting}>
+          <ReusableBtn type="submit" disabled={isSubmitting} id="rule__btn-outline">
             {isSubmitting ? "Saving Rule..." : "Create Split Rule"}
           </ReusableBtn>
         </div>

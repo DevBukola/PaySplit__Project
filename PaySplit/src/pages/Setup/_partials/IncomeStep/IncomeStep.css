@@ -1,3 +1,7 @@
+body:has(.income__form) {
+  overflow: hidden;
+}
+
 .income__form {
   display: flex;
   flex-direction: column;
@@ -88,5 +92,15 @@
 
   .income__row {
     grid-template-columns: 1fr;
+  }
+
+  .income__btn-outline{
+    font-size: 12px;
+    height: 40px;
+  }
+
+  #income__btn-outline {
+    font-size: 12px;
+    height: 40px;
   }
 }

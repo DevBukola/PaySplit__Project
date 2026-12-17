@@ -7,7 +7,11 @@ import { getCategoryIcon } from "../../../../utils/categoryIcons";
 import "./WalletsList.css";
 import ConfirmModal from "../../../../components/ConfirmModal/ConfirmModal";
 
-export default function WalletsList({ triggerRefresh, onWalletChange, onCreateWallet }) {
+export default function WalletsList({
+  triggerRefresh,
+  onWalletChange,
+  onCreateWallet,
+}) {
   const [wallets, setWallets] = useState([]);
   const [loading, setLoading] = useState(true);
   const [deletingId, setDeletingId] = useState(null);
@@ -63,7 +67,11 @@ export default function WalletsList({ triggerRefresh, onWalletChange, onCreateWa
           title="No wallet yet"
           text="You have no wallet to display yet. Create a wallet"
         >
-          <button type="button" className="walletsList__button" onClick={onCreateWallet}>
+          <button
+            type="button"
+            className="walletsList__button"
+            onClick={onCreateWallet}
+          >
             Create Wallet
           </button>
         </EmptyState>
@@ -94,8 +102,11 @@ export default function WalletsList({ triggerRefresh, onWalletChange, onCreateWa
                     <p>{wallet.category.name}</p>
                   </div>
                 </div>
-                <div>
-                  <p>{formatCurrency(wallet.targetAmount)}</p>
+                <div className="wallet__bal">
+                  <p>{formatCurrency(wallet.balance)}</p>
+                  {wallet.targetAmount > 0 && (
+                    <small>Target: {formatCurrency(wallet.targetAmount)}</small>
+                  )}
 
                   <button
                     type="button"

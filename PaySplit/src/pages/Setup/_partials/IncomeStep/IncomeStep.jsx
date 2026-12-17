@@ -126,7 +126,7 @@ function IncomeStep({ onNext }) {
           Skip
         </button>
         <div className="income__footer-btn">
-          <ReusableBtn type="submit">Next</ReusableBtn>
+          <ReusableBtn id="income__btn-outline" type="submit">Next</ReusableBtn>
         </div>
       </div>
     </form>

@@ -6,6 +6,8 @@ export default function ConfirmModal({
   onConfirm,
   onCancel,
   loading = false,
+  confirmLabel = "Delete",
+  loadingLabel = "Deleting...",
 }) {
   return (
     <div className="confirmModal__overlay">
@@ -29,7 +31,8 @@ export default function ConfirmModal({
             onClick={onConfirm}
             disabled={loading}
           >
-            {loading ? "Deleting..." : "Delete"}
+            {/* {loading ? "Deleting..." : "Delete"} */}
+            {loading ? loadingLabel : confirmLabel}
           </button>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import Card from "../../../../components/Card/Card";
 import EmptyState from "../../../../components/EmptyState/EmptyState";
 import "./RecentActivity.css";
@@ -10,6 +11,25 @@ const tabs = [
   { id: "wallet", name: "Wallets" },
   { id: "beneficiary", name: "Beneficiaries" },
 ];
+
+const formatDate = (transaction) => {
+  const value =
+    transaction.date ||
+    transaction.createdAt ||
+    transaction.occurredAt ||
+    transaction.timestamp;
+
+  if (!value) return "N/A";
+
+  const date = new Date(value);
+  if (isNaN(date)) return value;
+
+  return date.toLocaleDateString("en-NG", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+};
 
 const getDisplayValue = (value) => {
   if (!value) return "N/A";
@@ -107,7 +127,7 @@ export default function RecentActivity({ triggerRefresh }) {
                 <tr key={transaction.id}>
                   <td>{getDisplayValue(transaction.destination)}</td>
                   <td>{getDisplayValue(transaction.category)}</td>
-                  <td>{getDisplayValue(transaction.date)}</td>
+                  <td>{formatDate(transaction)}</td>
                   <td>
                     <span className="recentActivity__status">
                       {getDisplayValue(transaction.status)}
@@ -129,6 +149,8 @@ export default function RecentActivity({ triggerRefresh }) {
             </tbody>
           </table>
         </div>
+
+        <Link to="/transactions">View all</Link>
 
         {loading ? (
           <p className="recentActivity__message">Loading transactions...</p>

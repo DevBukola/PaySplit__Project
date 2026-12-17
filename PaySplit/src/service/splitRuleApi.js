@@ -20,3 +20,7 @@ export const getSplitRuns = async () => {
     },
   });
 };
+
+export const runSplit = async () => {
+  return await api.post("/split-runs");
+};

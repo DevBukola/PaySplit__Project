@@ -255,6 +255,12 @@
   }
 }
 
+@media(max-width: 768px){
+  .heroBanner__btn {
+    font-size: 11px;
+  }
+}
+
 @media (max-width: 480px) {
   .heroBanner__greeting {
     font-size: 24px;
@@ -263,4 +269,11 @@
   .heroBanner__date {
     font-size: 14px;
   }
+
+  .heroBanner__dots {
+    position: absolute;
+    bottom: 0;
+    left: 25%;
+}
+
 }

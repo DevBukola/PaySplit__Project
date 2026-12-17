@@ -41,3 +41,7 @@ export const createPassword = async ({
     },
   );
 };
+
+export const logout = async () => {
+  return await api.post("auth/logout");
+};

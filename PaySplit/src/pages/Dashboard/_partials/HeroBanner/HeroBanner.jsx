@@ -1,7 +1,11 @@
 import { useState, useEffect } from "react";
-import { Bell, ChevronRight, Plus, Upload } from "lucide-react";
+import { Bell, Plus, Upload } from "lucide-react";
 import "./HeroBanner.css";
-import { getNotifications } from "../../../../service/notificationApi";
+import {
+  getNotifications,
+  markAllNotificationsAsRead,
+} from "../../../../service/notificationApi";
+import { getNotificationText } from "../../../../utils/notificationText";
 
 function getGreeting() {
   const hour = new Date().getHours();
@@ -29,7 +33,7 @@ function getDateParts() {
   };
 }
 
-function HeroBanner({ onExport, onCreateWallet }) {
+function HeroBanner({ onExport, onCreateWallet, onRunNow }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [notifications, setNotifications] = useState([]);
   const [unreadNotificationsCount, setUnreadNotificationsCount] = useState(0);
@@ -55,6 +59,15 @@ function HeroBanner({ onExport, onCreateWallet }) {
 
     fetchNotifications();
   }, []);
+
+  const handleMarkNotificationsRead = async () => {
+    try {
+      await markAllNotificationsAsRead();
+      setUnreadNotificationsCount(0);
+    } catch (error) {
+      console.log(error.response?.data);
+    }
+  };
 
   return (
     <section className="heroBanner">
@@ -83,16 +96,26 @@ function HeroBanner({ onExport, onCreateWallet }) {
                 </span>
               )}
             </span>
-            <button type="button" className="heroBanner__viewLink">
+            {/* <button type="button" className="heroBanner__viewLink">
               View <ChevronRight size={16} />
-            </button>
+            </button> */}
+
+            {unreadNotificationsCount > 0 && (
+              <button
+                type="button"
+                className="heroBanner__viewLink"
+                onClick={handleMarkNotificationsRead}
+              >
+                Mark all read
+              </button>
+            )}
           </div>
 
           <p className="heroBanner__cardText">
             {loading
               ? "Loading notifications..."
               : current
-                ? current.text
+                ? getNotificationText(current)
                 : "You're all caught up. No new notifications."}
           </p>
 
@@ -115,6 +138,13 @@ function HeroBanner({ onExport, onCreateWallet }) {
       </div>
 
       <div className="heroBanner__actions">
+        <button
+          type="button"
+          className="heroBanner__btn heroBanner__btn--outline"
+          onClick={onRunNow}
+        >
+          Run Now
+        </button>
         <button
           type="button"
           className="heroBanner__btn heroBanner__btn--outline"

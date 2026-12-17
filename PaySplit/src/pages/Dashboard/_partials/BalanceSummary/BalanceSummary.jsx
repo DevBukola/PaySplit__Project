@@ -10,8 +10,9 @@ import { getDashboardSummary } from "../../../../service/dashboardApi";
 export default function BalanceSummary({ triggerRefresh }) {
   const [showBalance, setShowBalance] = useState(true);
   const [showAccountDetails, setShowAccountDetails] = useState(false);
-  const [splitRuns, setSplitRuns] = useState([]);
   const [dashboardSummary, setDashboardSummary] = useState(null);
+  const [error, setError] = useState("");
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     const fetchDashboardSummary = async () => {
@@ -25,11 +26,19 @@ export default function BalanceSummary({ triggerRefresh }) {
         setDashboardSummary(summary);
       } catch (error) {
         console.error("Dashboard data error:", error.response?.data || error);
+        setError("Unable to load your balance.");
       }
     };
 
     fetchDashboardSummary();
   }, [triggerRefresh]);
+
+  const copyNumber = () => {
+    navigator.clipboard.writeText(
+      dashboardSummary?.salaryAccount?.accountNumber || "",
+    );
+    setCopied(true);
+  };
 
   return (
     <section className="balanceSummary">
@@ -57,6 +66,7 @@ export default function BalanceSummary({ triggerRefresh }) {
         {dashboardSummary?.salaryAccount?.maskedAccountNumber ||
           "Account not issued"}{" "}
         {dashboardSummary?.salaryAccount?.accountName || ""}
+        {error && <p>{error}</p>}
         <button
           type="button"
           className="balanceSummary__details"
@@ -114,7 +124,7 @@ export default function BalanceSummary({ triggerRefresh }) {
       >
         <div className="status-div">
           Fund Status:
-          <StatusPill type="red">
+          <StatusPill type="grey">
             {dashboardSummary?.nextSplitRun?.fundStatus || "Unknown"}
           </StatusPill>
         </div>
@@ -123,7 +133,10 @@ export default function BalanceSummary({ triggerRefresh }) {
         <CustomModal
           title="Salary Account Details"
           subtitle="Your PaySplit salary account information"
-          onClose={() => setShowAccountDetails(false)}
+          onClose={() => {
+            setShowAccountDetails(false);
+            setCopied(false);
+          }}
         >
           <p>
             Account Name:{" "}
@@ -141,6 +154,9 @@ export default function BalanceSummary({ triggerRefresh }) {
             Account Status:{" "}
             {dashboardSummary?.salaryAccount?.status || "Unknown"}
           </p>
+          <button type="button" onClick={copyNumber}>
+            {copied ? "Copied" : "Copy account number"}
+          </button>
         </CustomModal>
       )}
     </section>

@@ -1,3 +1,7 @@
+body:has(.wallet__form) {
+  overflow: hidden;
+}
+
 .wallet__form {
   display: flex;
   flex-direction: column;
@@ -140,7 +144,19 @@
 
   .wallet__footer > .wallet__btn-outline {
     min-width: 100px;
+    font-size: 12px;
+    height: 40px;
   }
+
+  .wallet__footer-btn > .wallet__btn-outline{
+    font-size: 12px;
+    height: 40px;
+  }
+
+#wallet__btn-outline {
+  font-size: 11px;
+  height: 40px;
+}
 
   .wallet__footer-btn button {
     flex: 1;
